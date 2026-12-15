@@ -3,7 +3,7 @@ Name: jolla-ptt-bridge
 Version: 0.4.0
 Release: 1
 Summary: Bluetooth PTT bridge for Zello on Sailfish OS
-License: LicenseRef-Unspecified
+License: MIT
 BuildArch: noarch
 Requires: python3-base
 Requires: python3-dbus
