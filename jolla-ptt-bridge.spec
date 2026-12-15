@@ -36,7 +36,6 @@ fi
 systemctl daemon-reload || :
 %files
 %license /usr/share/licenses/%{name}/LICENSE
-%license /usr/share/licenses/%{name}/LICENSE
 /opt/jolla-ptt/ptt-bridge-v04.py
 /etc/systemd/system/jolla-ptt.service
 %config(noreplace) /etc/jolla-ptt.conf
