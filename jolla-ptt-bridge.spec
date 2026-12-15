@@ -1,7 +1,7 @@
 %global __brp_strip_static_archive %{nil}
 Name: jolla-ptt-bridge
 Version: 0.4.0
-Release: 1
+Release: 2
 Summary: Bluetooth PTT bridge for Zello on Sailfish OS
 License: MIT
 BuildArch: noarch
@@ -16,9 +16,11 @@ Source1: jolla-ptt.service
 Source2: jolla-ptt.conf
 Source3: README-fi.md
 Source4: README-en.md
+Source5: LICENSE
 %description
 Local BlueZ SPP to Zello broadcast bridge.
 %install
+install -Dm644 %{SOURCE5} %{buildroot}/usr/share/licenses/%{name}/LICENSE
 install -Dm755 %{SOURCE0} %{buildroot}/opt/jolla-ptt/ptt-bridge-v04.py
 install -Dm644 %{SOURCE1} %{buildroot}/etc/systemd/system/jolla-ptt.service
 install -Dm644 %{SOURCE2} %{buildroot}/etc/jolla-ptt.conf
@@ -33,6 +35,8 @@ fi
 %postun
 systemctl daemon-reload || :
 %files
+%license /usr/share/licenses/%{name}/LICENSE
+%license /usr/share/licenses/%{name}/LICENSE
 /opt/jolla-ptt/ptt-bridge-v04.py
 /etc/systemd/system/jolla-ptt.service
 %config(noreplace) /etc/jolla-ptt.conf
