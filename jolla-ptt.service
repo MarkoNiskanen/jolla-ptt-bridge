@@ -1,0 +1,18 @@
+[Unit]
+Description=Jolla Inrico PTT Bridge for Zello
+After=bluetooth.service appsupport@defaultuser.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=/etc/jolla-ptt.conf
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/python3 -u /opt/jolla-ptt/ptt-bridge-v04.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+
+[Install]
+WantedBy=graphical.target
